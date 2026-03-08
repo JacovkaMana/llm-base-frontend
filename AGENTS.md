@@ -3,7 +3,7 @@
 ## 1. Project Overview
 Build a modern, responsive, single-page application (SPA) personal portfolio website. The site serves as a digital business card and hub for personal information, hobbies, and media consumption history.
 
-Core Philosophy: A fusion of high-tech minimalism and gritty aesthetics. The architecture must allow for seamless addition of new tabs in the future.
+Core Philosophy: A fusion minimalism and gritty aesthetics. The architecture must allow for seamless addition of new tabs in the future.
 
 ## 2. Architecture & Patterns
 Framework: React 18+ with TypeScript
@@ -43,25 +43,11 @@ main.tsx -> Application entry point.
 
 ## 5. Design System & Aesthetic
 
-The visual identity is a hybrid of **NieR: Automata's UI** and **VA-11 Hall-A's Cyberpunk Bartender aesthetic**.
 
 ### A. General Vibe
-- **Atmosphere:** "Tech-Noir." The interface should feel like a high-tech terminal found in a dystopian future.
-- **Background:** Deep, matte blacks and dark greys.
-- **Texture:** Apply a subtle, full-screen "scanline" overlay or a "CRT noise" shader to mimic an analog monitor.
+Deep, matte blacks and dark greys with an single accent color
 
-### B. NieR: Automata Influence (The Structure)
-- **Minimalism:** Heavy use of negative space.
-- **Typography:** Thin, monospaced fonts (e.g., 'Roboto Mono', 'Share Tech Mono'). Uppercase headers.
-- **Brackets:** Use bordered frames `[ ]` or `{| |}` decorations around text blocks.
-- **Glitch Effects:** Text should occasionally flicker or distort on hover/transition.
-
-### C. VA-11 Hall-A Influence (The Color & Character)
-- **Neon Accents:** Vibrant cyberpunk colors (Magenta, Cyan, Neon Pink) for active elements.
-- **Pixel Art:** Use pixel-art styled borders or icons.
-- **Liquid/Wobble:** Slight "wobble" animations on elements to create a relaxed digital atmosphere.
-
-### D. Color Configuration Strategy
+### B. Color Configuration Strategy
 **Requirement:** Hardcoding colors in CSS/Components is strictly forbidden. All colors must be defined in `/src/config/theme.config.ts`.
 
 **Example `theme.config.ts`:**
@@ -87,41 +73,30 @@ These values must be mapped to Tailwind CSS variables so classes like bg-backgro
 ### A. Navigation System
 Type: Tab-based navigation.
 
-Style: Minimalist, game-menu style.
-
-Active State: Glows with a Neon Accent (from config) and displays a glitch animation.
-
-Behavior: Clicking a tab swaps content using a "Glitch Slice" transition.
 
 ### B. Tab 1: Main (Profile & Resume)
 Content:
 
-Header: Profile picture with a pixelated/glitchy border.
+Header, Vertical timeline resume, Contact Links
 
-Resume: Vertical timeline. The line uses a neon color from config.
-
-Contact Links: Displayed as text commands (e.g., > LINK: STEAM).
-
-Hover: Text shakes/glitches and turns neon.
-
-Behavior: Mail opens mailto:. Discord copies to clipboard. Steam/Telegram open new tabs.
 
 Data Source: src/data/profile.json.
 
 ### C. Tab 2: Hobbies & Life
 Content:
-Hobbies list with headers like > SYSTEM_DATA: HOBBIES.
 
+Hobbies list with headers
 Photo Gallery: Grid of images.
 
-Styling: Images have a "CRT monitor" frame. Hover brightens scanlines.
 
 Data Source: src/data/hobbies.json.
 
 ### D. Tab 3: Media Library
 Layout: Grid of cards looking like "database entries."
 
-Filters: Toggle switches (ON/OFF) for Games, Anime, Movies, Books.
+Subtabs for Games, Anime, Movies, Books, inspired by MyAnimeList
+
+Subtabs with lists should be a list of cards that show my rating i gave to that media and it's icon and name, on click it should show a modal card with description and etc
 
 Data Strategy: Current: Static JSON import (src/data/media.json).
 
